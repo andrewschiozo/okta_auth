@@ -22,9 +22,15 @@ class Auth
 
     public function logout()
     {
-        $oktaIdToken = $_SESSION['okta_id_token'];
+        $oktaIdToken = $_SESSION['okta_id_token'] ?? null;
         $_SESSION = [];
-        App::idp()->logout($oktaIdToken);
+
+        if ($oktaIdToken) {
+            App::idp()->logout($oktaIdToken);
+            return;
+        }
+
+        App::router()->toAuth();
     }
 
     public function callbackLogin()
